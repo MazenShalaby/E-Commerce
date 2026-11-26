@@ -1,6 +1,6 @@
 <div align="center">
+<img width="30%" src="https://github.com/user-attachments/assets/886ade81-dd6e-48c0-a3ef-54714d3c1a0c" alt="E-Commerce"/>
 
-# E-Commerce
 
 **A Django online store with a searchable catalog, persistent shopping carts, discount coupons, PayPal checkout and background order emails.**
 
