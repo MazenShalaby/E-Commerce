@@ -21,12 +21,15 @@
             </div>
             <div class="col-md-6">
                 <div class="detail-box">
-                    <h4>{{product.name}}</h4>
+                    <h4>Product Name: {{product.name}}</h4>
                     <h5>
-                        <span>$</span> {{product.price}}
+                        Price: <span>$</span> {{product.price}}
                     </h5>
                     <p>
-                        {{product.description}}
+                        Description: {{product.description}}
+                    </p>
+                    <p>
+                        Stock Quantity: {{product.quantity}}
                     </p>
                     <div class="star_container">
                         <i class="fa fa-star" aria-hidden="true"></i>
@@ -40,7 +43,6 @@
                         {{cart_add_form}}
                         <input type="submit" value="Add to cart" class="btn btn-primary">
                     </form>
-
                 </div>
             </div>
         </div>
