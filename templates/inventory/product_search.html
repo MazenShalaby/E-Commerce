@@ -7,11 +7,11 @@
 {% block content %}
 
 {% if query %}
-    <p>Products Found: {{result_count}}</p>
+    <p class="reveal">Products Found: {{result_count}}</p>
 {% endif %}
 
 {% for product in result %}
-    <a href="{{product.get_absolute_url}}">{{product.name|linebreaks}}</a>
+    <a class="reveal d-block" style="--d:{% cycle '.05s' '.15s' '.25s' %}" href="{{product.get_absolute_url}}">{{product.name|linebreaks}}</a>
 {% endfor %}
 
 {% endblock content %}

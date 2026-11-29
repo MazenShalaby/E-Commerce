@@ -33,6 +33,9 @@ urlpatterns = [
     path('orders/', include('orders.urls')),
     path('coupons/', include('coupons.urls')),
     path("", TemplateView.as_view(template_name='home.html'), name='home'),
+    path("about/", TemplateView.as_view(template_name='pages/about.html'), name='about'),
+    path("why-us/", TemplateView.as_view(template_name='pages/why.html'), name='why-us'),
+    path("testimonial/", TemplateView.as_view(template_name='pages/testimonial.html'), name='testimonial'),
     
     # debugging & monitoring tools 
     path('silk/', include('silk.urls')),

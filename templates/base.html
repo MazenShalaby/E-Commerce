@@ -28,7 +28,10 @@
     <!-- Custom styles for this template -->
     <link href="{% static 'css/style.css' %}" rel="stylesheet" />
     <!-- responsive style -->
-    <link href="{% static 'css/responsive.css'' %}" rel="stylesheet" />
+    <link href="{% static 'css/responsive.css' %}" rel="stylesheet" />
+    <!-- right-to-left animations -->
+    <link href="{% static 'css/animations.css' %}" rel="stylesheet" />
+    <script>document.documentElement.classList.add('js');</script>
 
 <title>
     {% block title %}
@@ -41,6 +44,7 @@
 <body>
     {% block content %}
     {% endblock content %}
+    <script src="{% static 'js/animations.js' %}"></script>
 </body>
 
 </html>

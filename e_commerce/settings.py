@@ -191,6 +191,15 @@ CACHES = {
     }
 }
 
+# In development, skip caching so template/CSS changes show up immediately
+# and the site still works when Redis isn't running.
+if DEBUG:
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.dummy.DummyCache',
+        }
+    }
+
 ########################### [Django Toolbar Configuration ] ##########################
 
 INTERNAL_IPS = [

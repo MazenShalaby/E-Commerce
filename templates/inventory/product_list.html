@@ -9,14 +9,14 @@ Products
 
 <section class="product_section layout_padding">
     <div class="container">
-        <div class="heading_container heading_center">
+        <div class="heading_container heading_center reveal">
             <h2>
                 Our Products
             </h2>
         </div>
         <div class="row">
             {% for product in products %}
-            <div class="col-sm-6 col-lg-4">
+            <div class="col-sm-6 col-lg-4 reveal" style="--d:{% cycle '.1s' '.25s' '.4s' %}">
                 <div class="box">
                     <div class="img-box">
                         <img src="{{product.image.url}}" alt="">
@@ -53,7 +53,7 @@ Products
             </div>
             {% endfor %}
         </div>
-        <div class="btn_box">
+        <div class="btn_box reveal" style="--d:.2s">
             <a href="" class="view_more-link">
                 View More
             </a>

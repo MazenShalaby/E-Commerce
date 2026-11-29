@@ -1,9 +1,155 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
     Home
 {% endblock title %}
 
 {% block content %}
-    <h1>Home page</h1>
+
+<!-- hero -->
+<section class="home_hero">
+    <span class="shape s1"></span>
+    <span class="shape s2"></span>
+    <span class="shape s3"></span>
+    <span class="shape s4"></span>
+
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <span class="eyebrow reveal" style="--d:.05s">New season · New deals</span>
+                <h1 class="reveal" style="--d:.15s">Everything you need,<br><span>delivered fast.</span></h1>
+                <p class="lead reveal" style="--d:.3s">
+                    Electronics, furniture, garage equipment and more, all in one place,
+                    with fair prices and free shipping on every order.
+                </p>
+                <div class="hero-actions reveal" style="--d:.45s">
+                    <a href="{% url 'product-list' %}" class="btn-accent">Shop Now</a>
+                    <a href="{% url 'why-us' %}" class="btn-ghost">Why Us</a>
+                </div>
+                <div class="stats reveal" style="--d:.6s">
+                    <div><strong>10k+</strong><span>Happy customers</span></div>
+                    <div><strong>24h</strong><span>Fast delivery</span></div>
+                    <div><strong>100%</strong><span>Secure payment</span></div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="reveal reveal--zoom" style="--d:.35s">
+                    <img class="hero-img" src="{% static 'images/slider-img.png' %}" alt="Featured products">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- category ticker: scrolls right -> left forever -->
+{% if categories %}
+<div class="category_ticker">
+    <div class="marquee" aria-label="Shop by category">
+        <div class="marquee__track">
+            {% for _ in "1234" %}
+                <a href="{% url 'product-list' %}" {% if not forloop.first %}aria-hidden="true" tabindex="-1"{% endif %}>
+                    <i class="fa fa-th-large"></i> All Products
+                </a>
+                {% for category in categories %}
+                <a href="{% url 'categorized-product-list' category_slug=category.slug %}" {% if not forloop.parentloop.first %}aria-hidden="true" tabindex="-1"{% endif %}>
+                    <i class="fa fa-tag"></i> {{ category.name }}
+                </a>
+                {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- features -->
+<section class="home_features">
+    <div class="container">
+        <div class="heading_container heading_center reveal">
+            <h2>Why Shop <span>With Us</span></h2>
+        </div>
+        <div class="row mt-5">
+            <div class="col-md-4 mb-4 reveal" style="--d:.1s">
+                <div class="feature_card">
+                    <div class="icon"><img src="{% static 'images/w1.png' %}" alt=""></div>
+                    <h5>Fast Delivery</h5>
+                    <p>Orders packed the same day and at your door in record time.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4 reveal" style="--d:.25s">
+                <div class="feature_card">
+                    <div class="icon"><img src="{% static 'images/w2.png' %}" alt=""></div>
+                    <h5>Free Shipping</h5>
+                    <p>No hidden fees. Shipping is on us, whatever the order size.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4 reveal" style="--d:.4s">
+                <div class="feature_card">
+                    <div class="icon"><img src="{% static 'images/w3.png' %}" alt=""></div>
+                    <h5>Best Quality</h5>
+                    <p>Every product is checked before it leaves our warehouse.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- about -->
+<section class="home_about">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-4 mb-md-0 reveal reveal--zoom">
+                <div class="img-wrap">
+                    <img src="{% static 'images/about-img.jpg' %}" alt="Our store">
+                </div>
+            </div>
+            <div class="col-md-6 pl-md-5">
+                <div class="heading_container reveal" style="--d:.1s">
+                    <h2>We Provide <span>Best</span> For You</h2>
+                </div>
+                <ul class="checklist">
+                    <li class="reveal" style="--d:.2s"><i class="fa fa-check-circle"></i>Hand-picked products from trusted brands</li>
+                    <li class="reveal" style="--d:.3s"><i class="fa fa-check-circle"></i>Easy returns within 14 days</li>
+                    <li class="reveal" style="--d:.4s"><i class="fa fa-check-circle"></i>Support that actually answers</li>
+                </ul>
+                <div class="reveal" style="--d:.5s">
+                    <a href="{% url 'about' %}" class="btn-accent">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- testimonial -->
+<section class="home_quote">
+    <div class="container">
+        <blockquote class="reveal">
+            <i class="fa fa-quote-left" aria-hidden="true"></i>
+            Ordering was simple, delivery was faster than promised, and the quality was exactly
+            what I expected. This is my go-to store now.
+            <div class="who">
+                <img src="{% static 'images/client.jpg' %}" alt="">
+                <div class="text-left">
+                    <h6>James Dew</h6>
+                    <small>Photographer</small>
+                </div>
+            </div>
+        </blockquote>
+        <div class="text-center mt-4 reveal" style="--d:.2s">
+            <a href="{% url 'testimonial' %}" class="btn-accent">More Reviews</a>
+        </div>
+    </div>
+</section>
+
+<!-- cta -->
+<section class="home_cta">
+    <div class="container">
+        <h3 class="reveal">Ready to find something you'll love?</h3>
+        <p class="reveal" style="--d:.15s">Browse the full catalog and grab today's deals.</p>
+        <div class="reveal" style="--d:.3s">
+            <a href="{% url 'product-list' %}" class="btn-accent">Browse Products</a>
+        </div>
+    </div>
+</section>
+
 {% endblock content %}

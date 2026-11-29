@@ -8,18 +8,18 @@
 <!-- product details section -->
 <section class="product_details_section layout_padding">
     <div class="container">
-        <div class="heading_container heading_center">
+        <div class="heading_container heading_center reveal">
             <h2>
                 Product Details
             </h2>
         </div>
         <div class="row">
-            <div class="col-md-6">
+            <div class="col-md-6 reveal reveal--zoom">
                 <div class="img-box">
                     <img src="{{product.image.url}}" alt="Product Name" class="img-fluid">
                 </div>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-6 reveal" style="--d:.2s">
                 <div class="detail-box">
                     <h4>Product Name: {{product.name}}</h4>
                     <h5>
@@ -47,7 +47,7 @@
             </div>
         </div>
         <div class="row mt-5">
-            <div class="col-md-12">
+            <div class="col-md-12 reveal">
                 <h4>Additional Information</h4>
                 <ul>
                     <li>Feature 1: Description of the feature.</li>

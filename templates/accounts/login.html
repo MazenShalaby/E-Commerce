@@ -9,7 +9,7 @@ Login
 {% if request.GET.command == 'activation' %}
 
 <div class="row justify-content-center mt-3">
-    <div class="alert alert-success">
+    <div class="alert alert-success reveal">
 
         <h4 class="alert alert-heading">Well Done :)</h4>
         <p>Thank you for registering with us, we have sent an activation mail to your email address!</p>
@@ -22,7 +22,7 @@ Login
 
 <div class="container">
     <div class="row justify-content-center">
-        <div class="col-md-6"><br><br><br>
+        <div class="col-md-6 reveal"><br><br><br>
             <h2 class="row justify-content-center">Login</h2>
             {% include 'parts/alerts.html' %}
             <form action="{% url 'login' %}" method="POST">
